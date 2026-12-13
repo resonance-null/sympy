@@ -1,0 +1,6 @@
+base 0e56a08d97dfbf19efe1c788a0aabe71c7a2fc25
+Image of i*z over C intersect R: {0}
+SymPy finite images: 30 discrepancies / 150
+patch 0fafa48f0fb8f8af441e7751517a49c0f2b0a1e9
+Image of i*z over C intersect R: Intersection(ImageSet(Lambda(z, I*z), Complexes), Reals)
+SymPy finite images: 0 discrepancies / 150
