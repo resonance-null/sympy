@@ -308,6 +308,10 @@ def _(self, other):
         return None
 
     base_set = self.base_sets[0]
+    if base_set.is_subset(S.Reals) is not True:
+        if isinstance(base_set, FiniteSet):
+            return FiniteSet(*(self.lamda(v) for v in base_set)).intersect(other)
+        return None
 
     from sympy.solvers.solvers import denoms, solve_linear
 

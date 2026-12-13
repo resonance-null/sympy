@@ -755,6 +755,15 @@ def test_infinitely_indexed_set_2():
         ImageSet(Lambda(n, 2*n + pi - 2), S.Integers)
 
 
+def test_imageset_intersect_real_complex_base():
+    z = Symbol('z')
+    f = Lambda(z, I*z)
+    image = ImageSet(f, S.Complexes)
+    assert image.intersect(S.Reals) == Intersection(image, S.Reals, evaluate=False)
+    assert ImageSet(f, FiniteSet(-I, I)).intersect(S.Reals) == FiniteSet(-1, 1)
+    assert ImageSet(f, S.Reals).intersect(S.Reals) == FiniteSet(0)
+
+
 def test_imageset_intersect_real():
     from sympy.abc import n
     assert imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers).intersect(S.Reals) == FiniteSet(-1, 1)
